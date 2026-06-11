@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akinwale &amp; Partners — Engineering &amp; Project Management</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1a2332;
+            --navy-light: #243044;
+            --charcoal: #2d3748;
+            --accent: #c17817;
+            --accent-dark: #a06312;
+            --text: #333;
+            --text-light: #5a6573;
+            --text-muted: #8899aa;
+            --bg: #f7f8fa;
+            --white: #fff;
+            --border: #e2e5ea;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: var(--white);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.3px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--navy);
+        }
+
+        .nav-links .nav-cta {
+            background: var(--accent);
+            color: var(--white);
+            padding: 9px 20px;
+            font-weight: 600;
+            font-size: 0.8125rem;
+            transition: background 0.2s;
+        }
+
+        .nav-links .nav-cta:hover {
+            background: var(--accent-dark);
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--navy);
+            margin: 5px 0;
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 64px 24px 72px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            background: rgba(193, 120, 23, 0.08);
+            padding: 5px 14px;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--navy);
+            letter-spacing: -0.8px;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 1.0625rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 28px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--navy);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--navy);
+            background: var(--white);
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            right: -12px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent);
+            border-radius: 4px;
+            z-index: -1;
+            opacity: 0.35;
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 72px 24px 80px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1rem;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 32px 28px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .service-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(193, 120, 23, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .service-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .service-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            line-height: 1.65;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.8125rem;
+            text-align: center;
+            padding: 24px;
+        }
+
+        /* Tablet */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 48px 24px 56px;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero-image img {
+                height: 320px;
+            }
+
+            .hero-image::after {
+                display: none;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .navbar-inner {
+                height: 60px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-inner {
+                padding: 36px 20px 48px;
+            }
+
+            .hero h1 {
+                font-size: 1.85rem;
+            }
+
+            .hero-desc {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .stats {
+                gap: 24px;
+            }
+
+            .stat-number {
+                font-size: 1.25rem;
+            }
+
+            .hero-image img {
+                height: 260px;
+            }
+
+            .services {
+                padding: 56px 20px 64px;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="logo">Akinwale <span>&amp; Partners</span></a>
+            <ul class="nav-links">
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Projects</a></li>
+                <li><a href="#">Team</a></li>
+                <li><a href="#" class="nav-cta">Contact Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <!-- <span class="hero-label">ChampTech Consultant</span> -->
+                <h1>Building Nigeria's Infrastructure with Precision</h1>
+                <p class="hero-desc">Structural engineering, project management, and construction supervision for public and private sector developments across West Africa.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Our Services</a>
+                    <a href="#" class="btn btn-secondary">Contact Us</a>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">24+</span>
+                        <span class="stat-label">Years Active</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">250+</span>
+                        <span class="stat-label">Projects Delivered</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">COREN</span>
+                        <span class="stat-label">Certified</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="./workers-construction-industry-site.jpg" alt="Engineering team reviewing structural plans at a project site">
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="section-header">
+            <h2>What We Do</h2>
+            <p>Full-service engineering consultancy supporting projects from concept through completion.</p>
+        </div>
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-6h6v6"/></svg>
+                </div>
+                <h3>Structural Engineering</h3>
+                <p>Design and analysis of building frames, foundations, and load-bearing systems for residential, commercial, and industrial structures.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/><rect x="2" y="20" width="20" height="2" rx="1"/></svg>
+                </div>
+                <h3>Project Management</h3>
+                <p>End-to-end planning, scheduling, cost control, and stakeholder coordination to keep developments on time and within budget.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <h3>Construction Supervision</h3>
+                <p>On-site quality assurance, contractor oversight, and compliance monitoring to ensure specifications are met at every phase.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        &copy; Akinwale &amp; Partners. All rights reserved.
+    </footer>
+</body>
+</html>
